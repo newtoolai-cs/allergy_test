@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Allergy Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Green → Pink balanced gradient theme */
+    --green-1: #b8f0c4;
+    --green-2: #a0e6b2;
+    --green-3: #7dd99a;
+    --green-deep: #4cb975;
+    --pink-1: #ffd6e4;
+    --pink-2: #ffb3cf;
+    --pink-3: #ff89b5;
+    --pink-deep: #e85a96;
+    --bg-soft: #f4fbf5;      /* very light green-tinted */
+    --bg-soft-2: #fdf2f7;    /* very light pink-tinted */
+    --text-dark: #16251c;
+    --text-muted: #7a8a82;
+    --card-bg: #ffffff;
+    --shadow-green: rgba(125, 217, 154, 0.35);
+    --shadow-pink: rgba(255, 137, 181, 0.35);
+    --gradient-main: linear-gradient(135deg, #7dd99a 0%, #b8dcb0 35%, #f0c4cf 65%, #ff89b5 100%);
+    --gradient-btn: linear-gradient(90deg, #4cb975 0%, #7dd99a 35%, #ff89b5 75%, #e85a96 100%);
+    --gradient-bg: linear-gradient(135deg, #f4fbf5 0%, #f9f6f2 50%, #fdf2f7 100%);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-dark);
+    background: var(--gradient-bg);
+    overflow-x: hidden;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+  }
+
+  .screen {
+    width: 100%;
+    max-width: 440px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 0.5s ease;
+  }
+  .screen.active { display: flex; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========== Screen 1: Form ========== */
+  .logo {
+    width: 96px; height: 96px;
+    border-radius: 28px;
+    background: var(--gradient-main);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+    box-shadow: 0 20px 45px -10px var(--shadow-pink),
+                0 10px 25px -5px var(--shadow-green);
+    margin-bottom: 22px;
+    position: relative;
+  }
+  .logo::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 34px;
+    background: var(--gradient-main);
+    filter: blur(20px);
+    opacity: 0.45;
+    z-index: -1;
+  }
+
+  .title {
+    font-size: 40px;
+    font-weight: 900;
+    background: var(--gradient-btn);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 36px;
+  }
+
+  .form-field { width: 100%; margin-bottom: 20px; }
+  .form-field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    padding-left: 4px;
+    text-transform: none;
+  }
+  .form-field input,
+  .form-field select {
+    width: 100%;
+    padding: 18px 20px;
+    border-radius: 18px;
+    border: 2px solid transparent;
+    background: var(--card-bg);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    box-shadow: 0 4px 18px -4px rgba(125, 217, 154, 0.25),
+                0 2px 10px -2px rgba(255, 137, 181, 0.2);
+    transition: all 0.25s ease;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .form-field input::placeholder { color: #c6c9ce; font-weight: 600; }
+  .form-field input:focus,
+  .form-field select:focus {
+    outline: none;
+    border-color: var(--green-3);
+    box-shadow: 0 6px 22px -4px var(--shadow-green),
+                0 4px 14px -2px var(--shadow-pink);
+  }
+  .form-field.select-wrap { position: relative; }
+  .form-field.select-wrap::after {
+    content: '';
+    position: absolute;
+    right: 22px; bottom: 24px;
+    width: 10px; height: 10px;
+    border-right: 2.5px solid var(--text-muted);
+    border-bottom: 2.5px solid var(--text-muted);
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 20px 30px;
+    border: none;
+    border-radius: 22px;
+    background: var(--gradient-btn);
+    color: white;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow: 0 18px 35px -10px var(--shadow-pink),
+                0 10px 20px -5px var(--shadow-green);
+    transition: transform 0.2s ease, box-shadow 0.25s ease;
+    margin-top: 16px;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 40px -10px var(--shadow-pink),
+                0 14px 24px -5px var(--shadow-green);
+  }
+  .btn:active { transform: translateY(0); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+  /* ========== Screen 2: Scan ========== */
+  .scan-title {
+    font-size: 22px;
+    font-weight: 800;
+    background: var(--gradient-btn);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+
+  .radar {
+    position: relative;
+    width: 280px; height: 280px;
+    cursor: pointer;
+    margin-bottom: 40px;
+    display: flex; align-items: center; justify-content: center;
+    user-select: none;
+  }
+  .ring {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2px solid;
+    pointer-events: none;
+  }
+  .ring.r1 { width: 280px; height: 280px; border-color: rgba(125, 217, 154, 0.35); }
+  .ring.r2 { width: 215px; height: 215px; border-color: rgba(168, 222, 181, 0.55); }
+  .ring.r3 { width: 155px; height: 155px; border-color: rgba(255, 179, 207, 0.7); }
+  .ring.r4 { width: 100px; height: 100px; border-color: rgba(255, 137, 181, 0.85); }
+
+  .radar-dot {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--gradient-btn);
+    position: relative;
+    z-index: 3;
+    box-shadow: 0 0 24px 4px rgba(255, 137, 181, 0.5);
+  }
+
+  .scan-line {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 280px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(125, 217, 154, 0.6), transparent);
+    transform-origin: center;
+    transform: translate(-50%, -50%) rotate(0deg);
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .radar.scanning .scan-line {
+    opacity: 1;
+    animation: sweep 1.4s linear infinite;
+  }
+  @keyframes sweep {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to   { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  .radar.scanning .ring { animation: pulseRing 1.6s ease-in-out infinite; }
+  .radar.scanning .ring.r2 { animation-delay: 0.2s; }
+  .radar.scanning .ring.r3 { animation-delay: 0.4s; }
+  .radar.scanning .ring.r4 { animation-delay: 0.6s; }
+  @keyframes pulseRing {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  .radar:not(.scanning):hover .ring.r4,
+  .radar:not(.scanning):hover .radar-dot { transform: translate(-50%, -50%) scale(1.06); }
+  .radar:not(.scanning):hover .radar-dot { transform: scale(1.1); }
+
+  .percent {
+    font-size: 44px;
+    font-weight: 900;
+    background: var(--gradient-btn);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 18px;
+  }
+
+  .progress-track {
+    width: 380px; max-width: 100%;
+    height: 10px;
+    background: rgba(255, 179, 207, 0.3);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--gradient-btn);
+    border-radius: 20px;
+    transition: width 0.1s linear;
+  }
+
+  .hint {
+    color: var(--text-muted);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .hint b {
+    background: var(--gradient-btn);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+  }
+
+  /* ========== Screen 3: Results ========== */
+  .results-title {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--text-dark);
+    margin-bottom: 30px;
+    text-align: center;
+  }
+
+  .allergy-list { width: 100%; display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
+
+  .allergy-card {
+    background: var(--card-bg);
+    border-radius: 22px;
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 18px;
+    box-shadow: 0 6px 20px -4px rgba(125, 217, 154, 0.25),
+                0 4px 14px -2px rgba(255, 137, 181, 0.2);
+    opacity: 0;
+    transform: translateY(16px);
+    animation: cardIn 0.5s ease forwards;
+  }
+  .allergy-card:nth-child(1) { animation-delay: 0.05s; }
+  .allergy-card:nth-child(2) { animation-delay: 0.2s; }
+  .allergy-card:nth-child(3) { animation-delay: 0.35s; }
+  @keyframes cardIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .allergy-icon {
+    width: 62px; height: 62px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(125, 217, 154, 0.25), rgba(255, 179, 207, 0.35));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+    flex-shrink: 0;
+  }
+  .allergy-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-dark);
+  }
+
+  /* Animated falling confetti */
+  .confetti {
+    position: fixed;
+    top: -20px;
+    pointer-events: none;
+    border-radius: 2px;
+    will-change: transform, opacity;
+    animation: confetti-fall linear forwards;
+  }
+  @keyframes confetti-fall {
+    0% {
+      transform: translate3d(0, -20px, 0) rotate(0deg);
+      opacity: 0;
+    }
+    10% { opacity: 1; }
+    100% {
+      transform: translate3d(var(--drift, 0px), 105vh, 0) rotate(var(--spin, 720deg));
+      opacity: 0.85;
+    }
+  }
+  /* gentle sway side-to-side while falling */
+  .confetti::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    border-radius: inherit;
+    animation: confetti-sway 1.4s ease-in-out infinite alternate;
+  }
+  @keyframes confetti-sway {
+    from { transform: translateX(-6px); }
+    to   { transform: translateX(6px); }
+  }
+
+  /* Mobile */
+  @media (max-width: 480px) {
+    .title { font-size: 34px; }
+    .logo { width: 80px; height: 80px; font-size: 40px; border-radius: 24px; }
+    .radar { width: 240px; height: 240px; }
+    .ring.r1 { width: 240px; height: 240px; }
+    .ring.r2 { width: 185px; height: 185px; }
+    .ring.r3 { width: 130px; height: 130px; }
+    .ring.r4 { width: 85px; height: 85px; }
+    .scan-line { width: 240px; }
+    .percent { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ Screen 1: Form ============ -->
+<section class="screen active" id="screen-form">
+  <div class="logo">🧪</div>
+  <h1 class="title">Allergy Test</h1>
+  <p class="subtitle">Enter your details to start.</p>
+
+  <div class="form-field">
+    <label for="nameInput">Name</label>
+    <input type="text" id="nameInput" placeholder="Your name" autocomplete="off" />
+  </div>
+
+  <div class="form-field select-wrap">
+    <label for="ageSelect">Age</label>
+    <select id="ageSelect">
+      <option value="" disabled selected>Choose your age</option>
+      <option>Under 12</option>
+      <option>13 – 17</option>
+      <option>18 – 24</option>
+      <option>25 – 34</option>
+      <option>35 – 44</option>
+      <option>45 – 54</option>
+      <option>55 – 64</option>
+      <option>65+</option>
+    </select>
+  </div>
+
+  <button class="btn" id="startBtn">Start</button>
+</section>
+
+<!-- ============ Screen 2: Scan ============ -->
+<section class="screen" id="screen-scan">
+  <h2 class="scan-title">Tap to scan</h2>
+
+  <div class="radar" id="radar">
+    <div class="ring r1"></div>
+    <div class="ring r2"></div>
+    <div class="ring r3"></div>
+    <div class="ring r4"></div>
+    <div class="scan-line"></div>
+    <div class="radar-dot"></div>
+  </div>
+
+  <div class="percent" id="percent">0%</div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <p class="hint"><b>Tap the fingerprint</b> to start scanning</p>
+</section>
+
+<!-- ============ Screen 3: Results ============ -->
+<section class="screen" id="screen-results">
+  <h2 class="results-title">You are allergic to</h2>
+  <div class="allergy-list" id="allergyList"></div>
+  <button class="btn" id="treatBtn">Learn how to treat</button>
+</section>
+
+<script>
+  /* ---------- Allergy pool (randomized each scan) ---------- */
+  const ALLERGY_POOL = [
+    { emoji: '💊', name: 'Penicillin' },
+    { emoji: '🌰', name: 'Tree Nuts' },
+    { emoji: '🍓', name: 'Strawberries' },
+    { emoji: '🥜', name: 'Peanuts' },
+    { emoji: '🦐', name: 'Shellfish' },
+    { emoji: '🐟', name: 'Fish' },
+    { emoji: '🥛', name: 'Dairy' },
+    { emoji: '🥚', name: 'Eggs' },
+    { emoji: '🌾', name: 'Gluten' },
+    { emoji: '🌼', name: 'Pollen' },
+    { emoji: '🐱', name: 'Cat Dander' },
+    { emoji: '🐶', name: 'Dog Dander' },
+    { emoji: '🌶️', name: 'Chili Peppers' },
+    { emoji: '🍫', name: 'Chocolate' },
+    { emoji: '🍯', name: 'Honey' },
+    { emoji: '🥝', name: 'Kiwi' },
+    { emoji: '🍍', name: 'Pineapple' },
+    { emoji: '🍅', name: 'Tomatoes' },
+    { emoji: '🧄', name: 'Garlic' },
+    { emoji: '🌽', name: 'Corn' },
+    { emoji: '🫘', name: 'Soy' },
+    { emoji: '🍄', name: 'Mushrooms' },
+    { emoji: '🐝', name: 'Bee Stings' },
+    { emoji: '🌿', name: 'Dust Mites' }
+  ];
+
+  function pickRandomAllergies(count = 3) {
+    const pool = [...ALLERGY_POOL];
+    const picks = [];
+    for (let i = 0; i < count && pool.length; i++) {
+      const idx = Math.floor(Math.random() * pool.length);
+      picks.push(pool.splice(idx, 1)[0]);
+    }
+    return picks;
+  }
+
+  /* ---------- Screen routing ---------- */
+  const screens = {
+    form:    document.getElementById('screen-form'),
+    scan:    document.getElementById('screen-scan'),
+    results: document.getElementById('screen-results')
+  };
+  function show(name) {
+    Object.values(screens).forEach(s => s.classList.remove('active'));
+    screens[name].classList.add('active');
+  }
+
+  /* ---------- Form → Scan ---------- */
+  const nameInput = document.getElementById('nameInput');
+  const ageSelect = document.getElementById('ageSelect');
+  const startBtn  = document.getElementById('startBtn');
+
+  function validateForm() {
+    const ok = nameInput.value.trim().length > 0 && ageSelect.value !== '';
+    startBtn.disabled = !ok;
+  }
+  nameInput.addEventListener('input', validateForm);
+  ageSelect.addEventListener('change', validateForm);
+  validateForm();
+
+  startBtn.addEventListener('click', () => {
+    if (startBtn.disabled) return;
+    resetScan();
+    show('scan');
+  });
+
+  /* ---------- Scan interaction ---------- */
+  const radar       = document.getElementById('radar');
+  const percentEl   = document.getElementById('percent');
+  const progressEl  = document.getElementById('progressFill');
+  let scanTimer     = null;
+  let scanProgress  = 0;
+  let scanning      = false;
+
+  function resetScan() {
+    scanProgress = 0;
+    scanning = false;
+    percentEl.textContent = '0%';
+    progressEl.style.width = '0%';
+    radar.classList.remove('scanning');
+    if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
+  }
+
+  radar.addEventListener('click', () => {
+    if (scanning) return;
+    scanning = true;
+    radar.classList.add('scanning');
+
+    const duration = 3200;            // total ~3.2s scan
+    const tick     = 40;              // ms
+    const step     = 100 / (duration / tick);
+
+    scanTimer = setInterval(() => {
+      scanProgress = Math.min(100, scanProgress + step);
+      const display = Math.round(scanProgress);
+      percentEl.textContent = display + '%';
+      progressEl.style.width = display + '%';
+
+      if (scanProgress >= 100) {
+        clearInterval(scanTimer);
+        scanTimer = null;
+        setTimeout(showResults, 350);
+      }
+    }, tick);
+  });
+
+  /* ---------- Results ---------- */
+  const allergyList = document.getElementById('allergyList');
+  const treatBtn    = document.getElementById('treatBtn');
+
+  function showResults() {
+    const picks = pickRandomAllergies(3);
+    allergyList.innerHTML = picks.map(p => `
+      <div class="allergy-card">
+        <div class="allergy-icon">${p.emoji}</div>
+        <div class="allergy-name">${p.name}</div>
+      </div>
+    `).join('');
+    show('results');
+    spawnConfetti();
+  }
+
+  treatBtn.addEventListener('click', () => {
+    // Back to form for another round
+    clearConfetti();
+    nameInput.value = '';
+    ageSelect.selectedIndex = 0;
+    validateForm();
+    show('form');
+  });
+
+  /* ---------- Animated confetti ---------- */
+  const confettiBits = [];
+  let confettiInterval = null;
+
+  function makeConfettiPiece() {
+    const colors = ['#7dd99a', '#a0e6b2', '#b8f0c4', '#ff89b5', '#ffb3cf', '#ffd6e4', '#4cb975', '#e85a96'];
+    const el = document.createElement('div');
+    el.className = 'confetti';
+
+    const size = 6 + Math.random() * 9;
+    const isCircle = Math.random() > 0.55;
+    const drift = (Math.random() * 240 - 120) + 'px';   // -120px .. +120px horizontal
+    const spin  = (Math.random() * 1080 + 360) + 'deg'; // 360° .. 1440°
+    const duration = 2.8 + Math.random() * 2.4;         // 2.8s .. 5.2s
+    const delay = Math.random() * 0.4;
+
+    el.style.width  = size + 'px';
+    el.style.height = (size * (isCircle ? 1 : 0.55 + Math.random() * 0.8)) + 'px';
+    el.style.left = (Math.random() * 100) + 'vw';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    if (isCircle) el.style.borderRadius = '50%';
+    el.style.setProperty('--drift', drift);
+    el.style.setProperty('--spin', spin);
+    el.style.animationDuration = duration + 's';
+    el.style.animationDelay = delay + 's';
+
+    document.body.appendChild(el);
+    confettiBits.push(el);
+
+    // clean up after animation
+    el.addEventListener('animationend', () => {
+      el.remove();
+      const i = confettiBits.indexOf(el);
+      if (i >= 0) confettiBits.splice(i, 1);
+    });
+  }
+
+  function spawnConfetti() {
+    clearConfetti();
+    // initial burst
+    for (let i = 0; i < 40; i++) makeConfettiPiece();
+    // continuous drizzle for a few seconds
+    let elapsed = 0;
+    confettiInterval = setInterval(() => {
+      for (let i = 0; i < 3; i++) makeConfettiPiece();
+      elapsed += 200;
+      if (elapsed >= 3000) {
+        clearInterval(confettiInterval);
+        confettiInterval = null;
+      }
+    }, 200);
+  }
+
+  function clearConfetti() {
+    if (confettiInterval) { clearInterval(confettiInterval); confettiInterval = null; }
+    confettiBits.splice(0).forEach(el => el.remove());
+  }
+</script>
+</body>
+</html>
